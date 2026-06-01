@@ -1,6 +1,6 @@
 import copy
 import allure
-import data
+from data import OrderData as data_order
 from methods.order_methods import OrderMethods
 import pytest
 
@@ -14,7 +14,7 @@ class TestCreateOrders:
     ])
     @allure.step("Проверка создания заказа с различными цветами самоката")
     def test_create_order_success(self, color):
-        order_data = copy.deepcopy(data.ORDER_DATA)
+        order_data = copy.deepcopy(data_order.ORDER_DATA)
         # Меняем цвет
         order_data["color"] = color
         orders_data, orders_status_code = OrderMethods().post_orders(order_data)

@@ -1,7 +1,7 @@
 import json
 import requests
 import allure
-from data import BASE_URL, ORDERS_URL
+from urls import BASE_URL, ORDERS_URL
 
 
 class OrderMethods:

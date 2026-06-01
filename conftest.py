@@ -4,10 +4,18 @@ from methods.courier_methods import CourierMethods
 
 
 @pytest.fixture
-def courier():
-    courier_methods = CourierMethods()
-    courier_data, status_code, courier_params = courier_methods.create_courier()
-    login_data, login_status = courier_methods.login_courier(courier_params['login'], courier_params['password'])
-    courier_id = login_data.get('id')
-    yield courier_data, status_code, courier_params
-    courier_methods.delete_courier(courier_id)
+def courier_data_for_delete():
+    data = {
+        'login': None,
+        'password': None,
+        'courier_id': None
+    }
+    yield data
+    # Очистка после теста
+    if data['login'] and data['password']:
+        courier_methods = CourierMethods()
+        # Логинимся, получаем id курьера
+        response_data, status_code = courier_methods.login_courier(data['login'], data['password'])
+        if response_data and 'id' in response_data:
+            courier_id = response_data['id']
+            courier_methods.delete_courier(courier_id)

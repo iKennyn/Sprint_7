@@ -1,5 +1,5 @@
 from methods.courier_methods import CourierMethods
-import data
+from data import CourierData as data_courier
 import pytest
 import allure
 
@@ -7,7 +7,7 @@ import allure
 class TestLoginCourier:
 
     @pytest.mark.parametrize("login, password, expected_status, expected_field, expected_message", [
-        (data.COURIER_DATA['login'], data.COURIER_DATA['password'], 200, 'id', None),
+        (data_courier.COURIER_DATA['login'], data_courier.COURIER_DATA['password'], 200, 'id', None),
         ('username', '123', 404, 'message', 'Учетная запись не найдена'),
         ('', '123', 400, 'message', 'Недостаточно данных для входа'),
         ('test', '', 400, 'message', 'Недостаточно данных для входа'),

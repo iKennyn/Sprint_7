@@ -3,7 +3,7 @@ import random
 import string
 import allure
 
-from data import BASE_URL, COURIERS_URL
+from urls import BASE_URL, COURIERS_URL
 import requests
 
 
